@@ -1,0 +1,302 @@
+version: "2"
+type: frontend
+tech_stack:
+  - TypeScript
+  - Next.js (App Router)
+  - React 19
+  - Tailwind CSS v4
+  - Axios
+  - Recharts
+  - Lucide React
+  - jsPDF / html2canvas / PapaParse
+
+routes:
+  - path: /
+    file: app/page.tsx
+    auth_required: false
+    description: Login page with email/password authentication
+  - path: /dashboard
+    file: app/dashboard/page.tsx
+    auth_required: true
+    description: Main dashboard with KPI stat cards, finance trend chart, dept distribution, and employee compliance table
+  - path: /employees
+    file: app/employees/page.tsx
+    auth_required: true
+    description: Employee listing and management
+  - path: /employees/[id]
+    file: app/employees/[id]/page.tsx
+    auth_required: true
+    description: Individual employee detail and document management
+  - path: /hr
+    file: app/hr/page.tsx
+    auth_required: true
+    description: HR overview module
+  - path: /hr/holidays
+    file: app/hr/holidays/page.tsx
+    auth_required: true
+    description: Holiday and leave calendar management
+  - path: /finance
+    file: app/finance/page.tsx
+    auth_required: true
+    description: Finance transactions with date filters (30/60/90 days) and reporting
+  - path: /clients
+    file: app/clients/page.tsx
+    auth_required: true
+    description: Client roster listing with clientName and clientCompany fields
+  - path: /projects
+    file: app/projects/page.tsx
+    auth_required: true
+    description: Project pipeline management linked to clients
+  - path: /projects/[id]
+    file: app/projects/[id]/page.tsx
+    auth_required: true
+    description: Project detail view
+  - path: /reports
+    file: app/reports/page.tsx
+    auth_required: true
+    description: Aggregated reporting with CSV and PDF export
+  - path: /settings
+    file: app/settings/page.tsx
+    auth_required: true
+    description: System and organization settings management
+  - path: /roles
+    file: app/roles/page.tsx
+    auth_required: true
+    description: Role-based access control management UI
+
+features:
+  - name: User Login
+    description: Login with email and password, JWT token stored in localStorage, redirects to dashboard on success
+    files:
+      - app/page.tsx
+      - context/AuthContext.tsx
+      - services/authService.ts
+    entry_route: /
+    user_interactions:
+      - Fill in the email input field
+      - Fill in the password input field
+      - Toggle password visibility
+      - Check the Remember Me checkbox
+      - Click Authenticate button to submit
+      - See alert on successful login redirecting to /dashboard
+      - See error alert on invalid credentials
+    api_calls:
+      - method: POST
+        endpoint: /api/auth/login
+    auth_required: false
+
+  - name: Dashboard Overview
+    description: Real-time dashboard showing employee count, project count, client count, monthly profit, finance trends chart, department distribution bars, and documentation compliance table
+    files:
+      - app/dashboard/page.tsx
+      - services/employeeService.ts
+      - services/projectService.ts
+      - services/clientService.ts
+      - services/financeService.ts
+      - components/Sidebar.tsx
+    entry_route: /dashboard
+    user_interactions:
+      - View KPI stat cards (Employees, Projects, Profit, Clients)
+      - Switch trend period using 30D / 3M / 6M / 1Y buttons
+      - Hover over chart data points to see tooltips
+      - Click Generate Report button to navigate to /reports
+      - Click View All Personnel button to navigate to /employees
+      - Click employee name to navigate to employee detail
+    api_calls:
+      - method: GET
+        endpoint: /api/employees
+      - method: GET
+        endpoint: /api/projects
+      - method: GET
+        endpoint: /api/clients
+      - method: GET
+        endpoint: /api/finance/summary
+      - method: GET
+        endpoint: /api/finance/trends
+    auth_required: true
+
+  - name: Employee Management
+    description: CRUD operations for employee records including document uploads (CNIC, Contract, photo)
+    files:
+      - app/employees/page.tsx
+      - app/employees/[id]/page.tsx
+      - services/employeeService.ts
+    entry_route: /employees
+    user_interactions:
+      - View employee listing table
+      - Search/filter employees
+      - Click Add Employee button to open form
+      - Fill employee form fields and submit
+      - Click an employee to view detail
+      - Upload CNIC, contract, and photo files
+      - Edit or delete employee record
+    api_calls:
+      - method: GET
+        endpoint: /api/employees
+      - method: POST
+        endpoint: /api/employees
+      - method: PUT
+        endpoint: /api/employees/:id
+      - method: DELETE
+        endpoint: /api/employees/:id
+    auth_required: true
+
+  - name: HR Holidays Management
+    description: Create and manage organizational holidays and employee leave records
+    files:
+      - app/hr/holidays/page.tsx
+      - services/holidayService.ts
+    entry_route: /hr/holidays
+    user_interactions:
+      - View holidays list
+      - Add a new holiday with name and date
+      - Delete an existing holiday
+    api_calls:
+      - method: GET
+        endpoint: /api/holidays
+      - method: POST
+        endpoint: /api/holidays
+      - method: DELETE
+        endpoint: /api/holidays/:id
+    auth_required: true
+
+  - name: Finance & Invoicing
+    description: Track income and expense transactions, filter by date range, manage invoices
+    files:
+      - app/finance/page.tsx
+      - services/financeService.ts
+      - services/invoiceService.ts
+    entry_route: /finance
+    user_interactions:
+      - View transaction list
+      - Filter transactions by 30 / 60 / 90 days
+      - Add new income or expense transaction
+      - View and manage invoices
+      - Export finance report as PDF or CSV
+    api_calls:
+      - method: GET
+        endpoint: /api/finance/transactions
+      - method: POST
+        endpoint: /api/finance/transactions
+      - method: GET
+        endpoint: /api/finance/summary
+      - method: GET
+        endpoint: /api/invoices
+      - method: POST
+        endpoint: /api/invoices
+    auth_required: true
+
+  - name: Client Management
+    description: Full CRUD for clients, displaying clientName and clientCompany (flat schema)
+    files:
+      - app/clients/page.tsx
+      - services/clientService.ts
+    entry_route: /clients
+    user_interactions:
+      - View clients listing
+      - Add new client with name, company, and contact info
+      - Edit existing client
+      - Delete client
+    api_calls:
+      - method: GET
+        endpoint: /api/clients
+      - method: POST
+        endpoint: /api/clients
+      - method: PUT
+        endpoint: /api/clients/:id
+      - method: DELETE
+        endpoint: /api/clients/:id
+    auth_required: true
+
+  - name: Project Management
+    description: Manage project pipelines associated with clients
+    files:
+      - app/projects/page.tsx
+      - app/projects/[id]/page.tsx
+      - services/projectService.ts
+    entry_route: /projects
+    user_interactions:
+      - View projects list
+      - Add new project linked to a client
+      - View project detail page
+      - Edit or delete project
+    api_calls:
+      - method: GET
+        endpoint: /api/projects
+      - method: POST
+        endpoint: /api/projects
+      - method: GET
+        endpoint: /api/projects/:id
+      - method: PUT
+        endpoint: /api/projects/:id
+      - method: DELETE
+        endpoint: /api/projects/:id
+    auth_required: true
+
+  - name: Reports & Export
+    description: Aggregate reporting tables with ability to export to PDF and CSV
+    files:
+      - app/reports/page.tsx
+      - services/reportService.ts
+    entry_route: /reports
+    user_interactions:
+      - View aggregated business report data
+      - Export as CSV
+      - Export as PDF
+    api_calls:
+      - method: GET
+        endpoint: /api/reports
+    auth_required: true
+
+  - name: Settings Management
+    description: System settings form for organization configuration
+    files:
+      - app/settings/page.tsx
+      - services/settingsService.ts
+    entry_route: /settings
+    user_interactions:
+      - View current settings
+      - Update organization settings
+      - Save settings changes
+    api_calls:
+      - method: GET
+        endpoint: /api/settings
+      - method: PUT
+        endpoint: /api/settings
+    auth_required: true
+
+  - name: Role Management
+    description: UI for managing user roles and RBAC permissions
+    files:
+      - app/roles/page.tsx
+      - services/userService.ts
+    entry_route: /roles
+    user_interactions:
+      - View list of system roles and users
+      - Assign or modify roles for a user
+    api_calls:
+      - method: GET
+        endpoint: /api/users
+      - method: PUT
+        endpoint: /api/users/:id
+    auth_required: true
+
+  - name: Logout
+    description: Clears auth tokens from localStorage and redirects to login
+    files:
+      - context/AuthContext.tsx
+      - components/Sidebar.tsx
+    entry_route: /dashboard
+    user_interactions:
+      - Click the logout button in the sidebar
+      - Confirm redirect to login page
+    api_calls: []
+    auth_required: true
+
+known_limitations:
+  - issue: Login uses alert() for success/error instead of toast notifications
+    location: app/page.tsx
+    impact: Poor UX; alerts are blocking and non-dismissible
+  - issue: Dashboard redirects unauthenticated users only after API calls are attempted
+    location: app/dashboard/page.tsx
+    impact: Brief data fetching may occur before auth redirect kicks in

@@ -1,0 +1,18 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "client",
+    "projectPath": "c:\\Users\\STR\\Desktop\\company_portal\\client",
+    "testIds": [],
+    "additionalInstruction": "Run all high-priority frontend tests. Focus on critical user flows: login authentication, dashboard data loading, employee management, finance module date filtering, client and project CRUD, reports export, settings, role management, and logout. The backend API is expected to be running at localhost:5001.",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-dBrEFYOZhUP17OF_11s3VgN93AKB5wG92LDqZOzLpKbcJMZeEs82207wUb8CmdRywIY6R-MVSf6c4H0ZM_bVLZorgJMZhnSX7oWxc-vUrvG1_fQpoU5EISoOJCa0l_DCL5U"
+    }
+  },
+  "serverPort": 50769,
+  "proxy": "http://c7c71108-7a1e-42e3-b41b-74578fe737c9:2Wf7H56qsAWbOTgwFDbOL7di0ch8NgUa@tun.testsprite.com:8080"
+}

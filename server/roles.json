@@ -1,0 +1,14 @@
+[
+  {
+    "email": "admin@test.com",
+    "roles": "[\"admin\",\"ALL\",\"HR\",\"Finance\",\"Project\",\"Report\"]"
+  },
+  {
+    "email": "adna123@gmail.com",
+    "roles": "[\"HR\",\"Project\"]"
+  },
+  {
+    "email": "ayesha.khan@gmail.com",
+    "roles": "[\"employee\",\"HR\"]"
+  }
+]

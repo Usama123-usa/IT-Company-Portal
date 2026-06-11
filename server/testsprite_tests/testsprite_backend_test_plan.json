@@ -1,0 +1,52 @@
+[
+  {
+    "id": "TC001",
+    "title": "postapiauthloginwithvalidcredentials",
+    "description": "Test POST /api/auth/login with valid user credentials to ensure it returns HTTP 200 and a valid JWT token in the response."
+  },
+  {
+    "id": "TC002",
+    "title": "getapiauthverifywithvalidtoken",
+    "description": "Test GET /api/auth/verify with a valid Authorization Bearer token to verify the token validity and receive HTTP 200 with token payload."
+  },
+  {
+    "id": "TC003",
+    "title": "getapiemployeeswithauthorization",
+    "description": "Test GET /api/employees with a valid JWT token to retrieve the list of employees and receive HTTP 200 with employee data."
+  },
+  {
+    "id": "TC004",
+    "title": "postapiemployeeswithvalidpayload",
+    "description": "Test POST /api/employees with valid employee data and Authorization token to create a new employee and receive HTTP 201 with the created record."
+  },
+  {
+    "id": "TC005",
+    "title": "getapifinancetransactionswithauthorization",
+    "description": "Test GET /api/finance/transactions with a valid JWT token to retrieve financial transactions and receive HTTP 200 with transaction list."
+  },
+  {
+    "id": "TC006",
+    "title": "postapifinancetransactionswithvalidpayload",
+    "description": "Test POST /api/finance/transactions with valid transaction data and Authorization token to create a new financial transaction and receive HTTP 201 with transaction record."
+  },
+  {
+    "id": "TC007",
+    "title": "getapifinancesummarywithauthorization",
+    "description": "Test GET /api/finance/summary with a valid JWT token to retrieve aggregated financial summary and receive HTTP 200 with summary data."
+  },
+  {
+    "id": "TC008",
+    "title": "getapifinanceinvoiceswithauthorization",
+    "description": "Test GET /api/finance/invoices with a valid JWT token to retrieve the list of internal invoices and receive HTTP 200 with invoice data."
+  },
+  {
+    "id": "TC009",
+    "title": "postapiclientswithvalidpayload",
+    "description": "Test POST /api/clients with valid client data and Authorization token to create a new client and receive HTTP 201 with client record."
+  },
+  {
+    "id": "TC010",
+    "title": "postapiprojectswithvalidpayload",
+    "description": "Test POST /api/projects with valid project data including valid client reference and Authorization token to create a new project and receive HTTP 201 with project record."
+  }
+]

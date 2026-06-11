@@ -1,0 +1,123 @@
+version: "2"
+type: backend
+tech_stack:
+  - Node.js
+  - Express.js
+  - MySQL
+  - Sequelize
+  - JWT (jsonwebtoken)
+  - bcryptjs
+  - multer
+
+features:
+  - name: Authentication API
+    description: User authentication and token verification using 'email' and 'password' keys.
+    files:
+      - routes/authRoutes.js
+      - controllers/authController.js
+    endpoints:
+      - method: POST
+        path: /api/auth/login
+        description: Authenticate user and return JWT. Uses email testuser@test.com and password Password123.
+        auth_required: false
+      - method: GET
+        path: /api/auth/verify
+        description: Verify JWT token validity
+        auth_required: true
+
+  - name: Employee Management API
+    description: CRUD operations for employees
+    files:
+      - routes/employeeRoutes.js
+      - controllers/employeeController.js
+    endpoints:
+      - method: GET
+        path: /api/employees
+        description: List all employees
+        auth_required: true
+      - method: GET
+        path: /api/employees/:id
+        description: Get employee details
+        auth_required: true
+      - method: POST
+        path: /api/employees
+        description: Create new employee
+        auth_required: true
+      - method: PUT
+        path: /api/employees/:id
+        description: Update employee
+        auth_required: true
+      - method: DELETE
+        path: /api/employees/:id
+        description: Delete employee
+        auth_required: true
+
+  - name: Finance API
+    description: Financial transactions and categories management
+    files:
+      - routes/financeRoutes.js
+      - controllers/financeController.js
+    endpoints:
+      - method: GET
+        path: /api/finance/transactions
+        description: List financial transactions
+        auth_required: true
+      - method: POST
+        path: /api/finance/transactions
+        description: Create financial transaction
+        auth_required: true
+      - method: GET
+        path: /api/finance/summary
+        description: Get financial summary
+        auth_required: true
+      - method: GET
+        path: /api/finance/trends
+        description: Get financial trends
+        auth_required: true
+
+  - name: Invoice Management API
+    description: Operations for managing invoices
+    files:
+      - routes/financeRoutes.js
+      - controllers/invoiceController.js
+    endpoints:
+      - method: GET
+        path: /api/finance/invoices
+        description: List internal invoices
+        auth_required: true
+      - method: POST
+        path: /api/finance/invoices
+        description: Create new invoice
+        auth_required: true
+
+  - name: Client Management API
+    description: Operations for managing clients
+    files:
+      - routes/clientRoutes.js
+      - controllers/clientController.js
+    endpoints:
+      - method: GET
+        path: /api/clients
+        description: List clients
+        auth_required: true
+      - method: POST
+        path: /api/clients
+        description: Create client
+        auth_required: true
+
+  - name: Project Management API
+    description: Operations for managing projects
+    files:
+      - routes/projectRoutes.js
+      - controllers/projectController.js
+    endpoints:
+      - method: GET
+        path: /api/projects
+        description: List projects
+        auth_required: true
+      - method: POST
+        path: /api/projects
+        description: Create project
+        auth_required: true
+
+known_limitations: []

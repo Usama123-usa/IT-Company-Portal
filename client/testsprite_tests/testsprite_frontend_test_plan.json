@@ -1,0 +1,1998 @@
+[
+  {
+    "id": "TC001",
+    "title": "Log in with Remember Me and land on the dashboard",
+    "description": "Verifies a user can authenticate with Remember Me enabled and is redirected to the dashboard where dashboard content is visible.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the Remember Me control to enable it"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify dashboard KPI content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Logout redirects to login page",
+    "description": "Verifies a logged-in user can logout from the dashboard and is returned to the login page.",
+    "category": "Logout",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the logout action in the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is redirected to the login page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Reject invalid credentials on login",
+    "description": "Verifies that submitting invalid credentials shows an invalid-credentials error and does not log the user in.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill invalid.user@example.com into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill WrongPassword123! into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an invalid credentials error alert is shown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the login page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Add a new income transaction and see it in the list",
+    "description": "Finance user can add a new income transaction and it appears in the transactions list.",
+    "category": "Finance & Invoicing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the finance module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-income transaction form"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Income Transaction into the transaction description field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid amount into the amount field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the transaction date field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the transaction form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new transaction appears in the transactions list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transaction list still renders after creation"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Create an employee from the employee list",
+    "description": "Verifies an HR admin can add a new employee and the new record appears in the employee listing.",
+    "category": "Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the employee module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add employee form"
+      },
+      {
+        "type": "action",
+        "description": "Fill in required employee fields with valid values"
+      },
+      {
+        "type": "action",
+        "description": "Submit the employee form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new employee record appears in the employee listing"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Create a new project linked to an existing client",
+    "description": "Verifies a user can create a client and then create a new project linked to that client and see it appear in the projects list.",
+    "category": "Project Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to clients"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new client"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique client name into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a client company name into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to projects"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new project"
+      },
+      {
+        "type": "action",
+        "description": "Select the newly created client in the client selection field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique project name into the project name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid project status in the status field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the project form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new project is displayed in the projects list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Create a client and see it in the clients listing",
+    "description": "Project/client manager can add a new client with required details and the client appears in the listing.",
+    "category": "Client Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the clients module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-new-client form"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Client Alpha into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Company Alpha into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Fill qa.client.alpha@example.test into the client contact email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new client appears in the clients listing"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the clients listing shows client name and company columns populated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Dashboard KPI overview renders and trend period can be changed",
+    "description": "Verifies that a logged-in user can view KPI cards and change the trend period with the chart updating accordingly.",
+    "category": "Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the trend period control for a different period"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify KPI stat cards are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a finance trend chart is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Update a user’s role assignments and see changes reflected in the roles list",
+    "description": "Verifies an admin can modify a user’s role assignments and the updated assignments are visible in the roles UI after saving.",
+    "category": "Role Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open role management"
+      },
+      {
+        "type": "action",
+        "description": "Select a user from the users list to edit role assignments"
+      },
+      {
+        "type": "action",
+        "description": "Change the selected user’s role assignments by adding or removing at least one role"
+      },
+      {
+        "type": "action",
+        "description": "Save the role changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected user’s displayed role assignments are updated in the roles UI"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Edit a project and see updates reflected in the projects list",
+    "description": "Verifies a user can create a project, edit it from its detail view, and see the updated project reflected back in the list.",
+    "category": "Project Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to clients"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new client"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique client name into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a client company name into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to projects"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new project"
+      },
+      {
+        "type": "action",
+        "description": "Select the newly created client in the client selection field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique project name into the project name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid project status in the status field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the project form"
+      },
+      {
+        "type": "action",
+        "description": "Open the newly created project from the projects list"
+      },
+      {
+        "type": "action",
+        "description": "Enter edit mode for the project"
+      },
+      {
+        "type": "action",
+        "description": "Fill an updated project name into the project name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a different valid project status in the status field"
+      },
+      {
+        "type": "action",
+        "description": "Save the project changes"
+      },
+      {
+        "type": "action",
+        "description": "Return to the projects list view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the project appears in the projects list with the updated details"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Navigate from dashboard to employees via View All Personnel",
+    "description": "Verifies a logged-in user can use the dashboard call-to-action to reach the employee listing page.",
+    "category": "Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the View All Personnel call-to-action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employee listing is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Filter finance transactions by 30, 60, and 90 days",
+    "description": "Finance user can switch between 30/60/90-day filters and the transaction results update accordingly.",
+    "category": "Finance & Invoicing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the finance module"
+      },
+      {
+        "type": "action",
+        "description": "Select the 30-day filter"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the transactions list to update"
+      },
+      {
+        "type": "action",
+        "description": "Select the 60-day filter"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the transactions list to update"
+      },
+      {
+        "type": "action",
+        "description": "Select the 90-day filter"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the transactions list to update"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transactions list is displayed for the selected date range"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the finance summary section is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Edit an employee and see updates reflected in the listing",
+    "description": "Verifies an HR admin can edit an existing employee record and the listing reflects the updated information.",
+    "category": "Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the employee module"
+      },
+      {
+        "type": "action",
+        "description": "Create a new employee using the add employee form"
+      },
+      {
+        "type": "action",
+        "description": "Open the created employee for editing"
+      },
+      {
+        "type": "action",
+        "description": "Update at least one editable employee field with a new valid value"
+      },
+      {
+        "type": "action",
+        "description": "Submit the employee update"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employee listing reflects the updated employee information"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Create an invoice and see it listed under invoices",
+    "description": "Finance user can create a new invoice with required fields and the invoice appears in the invoices list.",
+    "category": "Finance & Invoicing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the finance module"
+      },
+      {
+        "type": "action",
+        "description": "Open invoice management"
+      },
+      {
+        "type": "action",
+        "description": "Open the create-invoice form"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Invoice 001 into the invoice title or reference field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid client or recipient value"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid amount into the invoice amount field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid due date into the due date field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the invoice form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new invoice appears in the invoices list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify invoices list remains accessible after creation"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Delete an employee and remove it from the listing",
+    "description": "Verifies an HR admin can delete an employee and the record no longer appears in the employee listing.",
+    "category": "Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the employee module"
+      },
+      {
+        "type": "action",
+        "description": "Create a new employee using the add employee form"
+      },
+      {
+        "type": "action",
+        "description": "Initiate deletion for the created employee"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deleted employee no longer appears in the employee listing"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Delete a project from the projects list",
+    "description": "Verifies a user can create a project and then delete it, resulting in the project being removed from the projects list.",
+    "category": "Project Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to clients"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new client"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique client name into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a client company name into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to projects"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new project"
+      },
+      {
+        "type": "action",
+        "description": "Select the newly created client in the client selection field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique project name into the project name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid project status in the status field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the project form"
+      },
+      {
+        "type": "action",
+        "description": "Initiate deletion for the newly created project from the projects list"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deleted project is no longer displayed in the projects list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Toggle password visibility and still authenticate successfully",
+    "description": "Verifies toggling password visibility does not prevent a successful login and redirect to the dashboard.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Toggle password visibility"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the dashboard"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Save settings changes successfully",
+    "description": "Verifies a user can modify organization settings and save, resulting in a visible confirmation of saved changes.",
+    "category": "Settings Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to settings"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the settings to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Modify an organization setting field with a new valid value"
+      },
+      {
+        "type": "action",
+        "description": "Save settings changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a save confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC019",
+    "title": "Navigate from dashboard to reports via Generate Report",
+    "description": "Verifies a logged-in user can navigate from the dashboard to the reports page using the report call-to-action.",
+    "category": "Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the Generate Report call-to-action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify aggregated report content is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC020",
+    "title": "Edit a client and see updated info in the listing",
+    "description": "Project/client manager can edit an existing client and the clients listing reflects the updated details.",
+    "category": "Client Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the clients module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-new-client form"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Client To Edit into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Company Before into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Fill qa.client.edit@example.test into the client contact email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "action",
+        "description": "Select the client created in this test"
+      },
+      {
+        "type": "action",
+        "description": "Open the edit-client form"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Company After into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Save the client changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the client listing reflects the updated client information"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the edited client remains present in the listing"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC021",
+    "title": "Filter reports and see the report output update",
+    "description": "Verifies a user can apply available report filters and see the aggregated tables/charts update accordingly.",
+    "category": "Reports & Export",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to reports"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the report data to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Select a different value in an available report filter"
+      },
+      {
+        "type": "action",
+        "description": "Apply the selected filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify filtered report output is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC022",
+    "title": "Delete a client and confirm it is removed from the listing",
+    "description": "Project/client manager can delete a client and it no longer appears in the clients listing.",
+    "category": "Client Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the clients module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-new-client form"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Client To Delete into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Company Delete into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Fill qa.client.delete@example.test into the client contact email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "action",
+        "description": "Select the client created in this test"
+      },
+      {
+        "type": "action",
+        "description": "Initiate deletion for the selected client"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deleted client no longer appears in the clients listing"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the clients listing remains visible after deletion"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC023",
+    "title": "Persist settings changes after reload",
+    "description": "Verifies settings changes remain after reloading the settings page, confirming persistence of updates.",
+    "category": "Settings Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to settings"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the settings to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Modify an organization setting field with a new valid value"
+      },
+      {
+        "type": "action",
+        "description": "Save settings changes"
+      },
+      {
+        "type": "action",
+        "description": "Reload the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the modified setting value is still present"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC024",
+    "title": "View projects list and open a project detail page",
+    "description": "Verifies a user can create a project and then open its detail view from the projects list.",
+    "category": "Project Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to clients"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new client"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique client name into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a client company name into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to projects"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new project"
+      },
+      {
+        "type": "action",
+        "description": "Select the newly created client in the client selection field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a unique project name into the project name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid project status in the status field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the project form"
+      },
+      {
+        "type": "action",
+        "description": "Open the newly created project from the projects list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the project detail view is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC025",
+    "title": "View reports page with aggregated data present",
+    "description": "Verifies the reports page renders aggregated tables/charts once loaded so users can review business performance at a glance.",
+    "category": "Reports & Export",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to reports"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the report data to finish loading"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify aggregated report tables or charts are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC026",
+    "title": "View available system roles and associated users",
+    "description": "Verifies an admin can access role management and see a list of roles and users displayed.",
+    "category": "Role Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open role management"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify roles and associated users are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC027",
+    "title": "Export finance report as CSV",
+    "description": "Finance user can export the finance report as CSV and the browser downloads a CSV file.",
+    "category": "Finance & Invoicing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the finance module"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the finance summary section"
+      },
+      {
+        "type": "action",
+        "description": "Initiate CSV export for the finance report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a CSV file download is initiated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the page remains usable after the export action"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC028",
+    "title": "Search or filter employees in the listing",
+    "description": "Verifies a user can use search or filtering to narrow the employee list and see matching results.",
+    "category": "Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the employee module"
+      },
+      {
+        "type": "action",
+        "description": "Create a new employee using the add employee form"
+      },
+      {
+        "type": "action",
+        "description": "Fill the search field with a unique value from the created employee"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employee listing shows results matching the search"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC029",
+    "title": "Export finance report as PDF",
+    "description": "Finance user can export the finance report as PDF and the browser downloads a PDF file.",
+    "category": "Finance & Invoicing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the finance module"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the finance summary section"
+      },
+      {
+        "type": "action",
+        "description": "Initiate PDF export for the finance report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a PDF file download is initiated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the page remains usable after the export action"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC030",
+    "title": "Export report data as CSV",
+    "description": "Verifies a user can export the reports view as a CSV file and a download is initiated.",
+    "category": "Reports & Export",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to reports"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the report data to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Trigger the export as CSV action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a CSV download is initiated"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC031",
+    "title": "Create a holiday and see it in both list and calendar",
+    "description": "HR admin can add a holiday with a name and date and the holiday appears in both the holidays list and calendar views.",
+    "category": "HR Holidays Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the HR holidays module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-holiday form"
+      },
+      {
+        "type": "action",
+        "description": "Fill Holiday QA Automation Day into the holiday name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the holiday date field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the holiday form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new holiday appears in the holidays list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new holiday is displayed on the calendar"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC032",
+    "title": "Export report data as PDF",
+    "description": "Verifies a user can export the reports view as a PDF file and a download is initiated.",
+    "category": "Reports & Export",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to reports"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the report data to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Trigger the export as PDF action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a PDF download is initiated"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC033",
+    "title": "Persist role changes after page reload",
+    "description": "Verifies that after saving a user’s updated role assignments, reloading the roles page still shows the updated assignments.",
+    "category": "Role Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open role management"
+      },
+      {
+        "type": "action",
+        "description": "Select a user from the users list to edit role assignments"
+      },
+      {
+        "type": "action",
+        "description": "Change the selected user’s role assignments by adding or removing at least one role"
+      },
+      {
+        "type": "action",
+        "description": "Save the role changes"
+      },
+      {
+        "type": "action",
+        "description": "Press F5 to reload the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected user’s displayed role assignments still show the saved updates"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC034",
+    "title": "Delete a holiday and confirm it is removed",
+    "description": "HR admin can delete an existing holiday and it is removed from the list and calendar.",
+    "category": "HR Holidays Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the HR holidays module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-holiday form"
+      },
+      {
+        "type": "action",
+        "description": "Fill Holiday To Delete into the holiday name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the holiday date field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the holiday form"
+      },
+      {
+        "type": "action",
+        "description": "Select the holiday created in this test"
+      },
+      {
+        "type": "action",
+        "description": "Initiate deletion for the selected holiday"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deleted holiday no longer appears in the holidays list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deleted holiday is no longer displayed on the calendar"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC035",
+    "title": "Prevent creating a project when required fields are missing",
+    "description": "Verifies the project creation form blocks submission and shows validation feedback when required fields are left empty.",
+    "category": "Project Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to projects"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new project"
+      },
+      {
+        "type": "action",
+        "description": "Submit the project form without filling required fields"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify required-field validation errors are visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC036",
+    "title": "Cancel role editing without changing assignments",
+    "description": "Verifies an admin can exit role editing without saving and no role assignments change in the UI.",
+    "category": "Role Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open role management"
+      },
+      {
+        "type": "action",
+        "description": "Select a user from the users list to edit role assignments"
+      },
+      {
+        "type": "action",
+        "description": "Change the selected user’s role assignments by adding or removing at least one role"
+      },
+      {
+        "type": "action",
+        "description": "Cancel role editing or navigate back to the roles list without saving"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected user’s displayed role assignments did not change"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC037",
+    "title": "Block saving settings when required fields are invalid",
+    "description": "Verifies the settings form prevents saving when a required field is cleared or invalid and shows validation feedback.",
+    "category": "Settings Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to settings"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the settings to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Clear a required settings field"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to save settings changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible and the changes are not saved"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC038",
+    "title": "Prevent client creation with invalid email format",
+    "description": "Project/client manager cannot create a client with an invalid email format and a validation error is shown.",
+    "category": "Client Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the clients module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-new-client form"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Client Invalid Email into the client name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill QA Company Invalid Email into the client company field"
+      },
+      {
+        "type": "action",
+        "description": "Fill not-an-email into the client contact email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the client form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an email validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new client is not added to the clients listing"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC039",
+    "title": "Prevent saving when no user is selected for role changes",
+    "description": "Verifies the roles page does not allow saving role changes unless a specific user is selected.",
+    "category": "Role Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open role management"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to save role changes without selecting any user"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify saving is blocked or a validation prompt is shown indicating a user must be selected"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC040",
+    "title": "Prevent holiday creation when required fields are missing",
+    "description": "HR admin cannot create a holiday when required inputs are missing and a validation error is shown.",
+    "category": "HR Holidays Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the HR holidays module"
+      },
+      {
+        "type": "action",
+        "description": "Open the add-holiday form"
+      },
+      {
+        "type": "action",
+        "description": "Fill Holiday Missing Date into the holiday name field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the holiday form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a required-field validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no new holiday is added to the holidays list"
+      }
+    ],
+    "priority": "Low"
+  }
+]

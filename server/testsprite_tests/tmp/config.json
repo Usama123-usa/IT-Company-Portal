@@ -1,0 +1,19 @@
+{
+  "status": "commited",
+  "type": "backend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:5001",
+  "backendAuthType": "public",
+  "executionArgs": {
+    "projectName": "server",
+    "projectPath": "c:\\Users\\STR\\Desktop\\company_portal\\server",
+    "testIds": [],
+    "additionalInstruction": "The login endpoint uses 'email' and 'password' keys. Please use the following test credentials: email='testuser@test.com', password='Password123'. I have fixed the 500 Authentication Error, so login should now return 200.",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-dBrEFYOZhUP17OF_11s3VgN93AKB5wG92LDqZOzLpKbcJMZeEs82207wUb8CmdRywIY6R-MVSf6c4H0ZM_bVLZorgJMZhnSX7oWxc-vUrvG1_fQpoU5EISoOJCa0l_DCL5U"
+    }
+  },
+  "serverPort": 50125,
+  "proxy": "http://a37d2d6b-ff03-4daf-a3e7-0e559c92556d:78VCubrmnzrHTOM7eZK5tYEsRsN7AZej@tun.testsprite.com:8080"
+}
