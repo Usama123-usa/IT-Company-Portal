@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "**.vercel.app",
+      },
+      {
+        protocol: "https",
         hostname: "ui-avatars.com",
       },
     ],
