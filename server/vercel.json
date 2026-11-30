@@ -3,8 +3,7 @@
     "builds": [
         {
             "src": "api/index.js",
-            "use": "@vercel/node",
-            "config": { "bundle": false }
+            "use": "@vercel/node"
         }
     ],
     "routes": [
